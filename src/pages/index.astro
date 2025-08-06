@@ -1,16 +1,87 @@
 ---
+import HeadSetup from '../components/HeadSetup.astro';
+import Form from '../components/Form.astro';
 
+// Default static generation for this page (fast performance)
+export const prerender = true;
 ---
 
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+  <head>
+    <HeadSetup 
+      title="AstroLandingPages - High-Performance Landing Pages" 
+      description="Build ultra-fast, conversion-optimized landing pages with the AstroLandingPages framework" 
+    />
+  </head>
+  <body>
+    <main>
+      <section class="hero">
+        <div class="container">
+          <h1>Welcome to AstroLandingPages</h1>
+          <p class="lead">The fastest way to build high-converting landing pages</p>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <div class="container">
+          <h2>Get Started Today</h2>
+          <p>Fill out the form below to begin your journey</p>
+          <Form />
+        </div>
+      </section>
+    </main>
+  </body>
 </html>
+
+<style lang="scss">
+  @import '../styles/abstracts/variables';
+  @import '../styles/abstracts/mixins';
+
+  main {
+    min-height: 100vh;
+  }
+
+  .container {
+    @include container;
+  }
+
+  .hero {
+    padding: $spacing-xxl 0;
+    background: linear-gradient(135deg, lighten($primary-color, 45%), lighten($primary-color, 50%));
+    text-align: center;
+
+    h1 {
+      font-size: $font-size-h1;
+      color: $text-primary;
+      margin-bottom: $spacing-lg;
+      
+      @include breakpoint-down(md) {
+        font-size: calc($font-size-h1 * 0.8);
+      }
+    }
+
+    .lead {
+      font-size: $font-size-lg;
+      color: $text-secondary;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+  }
+
+  .form-section {
+    padding: $spacing-xxl 0;
+    background-color: $bg-light;
+
+    h2 {
+      text-align: center;
+      margin-bottom: $spacing-md;
+      color: $text-primary;
+    }
+
+    p {
+      text-align: center;
+      color: $text-secondary;
+      margin-bottom: $spacing-xl;
+    }
+  }
+</style>

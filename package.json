@@ -1,5 +1,5 @@
 {
-  "name": "astro-launch-template",
+  "name": "astro-landing-pages",
   "type": "module",
   "version": "0.0.1",
   "scripts": {
@@ -9,6 +9,8 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^5.12.8"
+    "@astrojs/vercel": "^8.2.5",
+    "astro": "^5.12.8",
+    "sass": "^1.90.0"
   }
 }

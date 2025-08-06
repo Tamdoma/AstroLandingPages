@@ -1,0 +1,77 @@
+---
+// This component might have its own props for title, etc.
+---
+<form method="POST" action="/api/submit-form">
+  <div class="form-field">
+    <label for="firstName">First Name</label>
+    <input type="text" id="firstName" name="firstName" required />
+  </div>
+  <div class="form-field">
+    <label for="lastName">Last Name</label>
+    <input type="text" id="lastName" name="lastName" required />
+  </div>
+  <div class="form-field">
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" required />
+  </div>
+  <div class="form-field">
+    <label for="phone">Phone</label>
+    <input type="tel" id="phone" name="phone" required />
+  </div>
+  <button type="submit">Submit Now</button>
+</form>
+<style lang="scss">
+  @import '../styles/abstracts/variables';
+  @import '../styles/abstracts/mixins';
+  
+  form {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: $spacing-xl;
+    background-color: $bg-white;
+    border-radius: $border-radius;
+    box-shadow: $box-shadow;
+  }
+
+  .form-field {
+    margin-bottom: $spacing-lg;
+
+    label {
+      display: block;
+      margin-bottom: $spacing-sm;
+      font-weight: $font-weight-medium;
+      color: $text-primary;
+    }
+
+    input {
+      width: 100%;
+      padding: $spacing-sm $spacing-md;
+      font-size: $font-size-base;
+      line-height: $line-height-base;
+      color: $text-primary;
+      background-color: $bg-white;
+      border: 1px solid $border-color;
+      border-radius: $border-radius;
+      transition: $transition-fast;
+
+      &:focus {
+        outline: none;
+        border-color: $primary-color;
+        box-shadow: 0 0 0 0.2rem rgba($primary-color, 0.25);
+      }
+
+      &::placeholder {
+        color: $text-muted;
+      }
+    }
+  }
+
+  button[type="submit"] {
+    @include button-base;
+    @include button-variant($primary-color);
+    width: 100%;
+    font-size: $font-size-lg;
+    padding: $spacing-md $spacing-xl;
+    margin-top: $spacing-md;
+  }
+</style>
